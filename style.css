@@ -355,7 +355,7 @@ body {
     background-color: #087a45;
     color: white;
     text-decoration: none;
-    padding: 12px 18px;
+    padding: 12px 20px;
     border-radius: 8px;
     font-weight: bold;
 }
@@ -558,7 +558,7 @@ body {
     text-decoration: none;
     padding: 12px 20px;
     border-radius: 8px;
-    font-weight: 600;
+    font-weight: bold;
     transition: background-color 0.2s ease;
 }
 
@@ -708,4 +708,65 @@ body {
 .journey-intermediate {
     display: none !important;
 }
-
+.route-box {
+    background: #ffffff;
+    border: 1px solid #c8e6c9;
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+.route-box summary {
+    font-weight: 600;
+    color: #1b5e20;
+    cursor: pointer;
+}
+.route-box[open] summary {
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #eeeeee;
+}
+.metro-line {
+    list-style: none;
+    margin: 0 0 0 6px;
+    padding-left: 18px;
+    border-left: 3px solid #2e7d32;
+}
+.metro-line li {
+    position: relative;
+    padding-bottom: 10px;
+    font-size: 0.92rem;
+    color: #333333;
+}
+.metro-line li:last-child {
+    padding-bottom: 0;
+}
+.metro-line li::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #2e7d32;
+}
+.metro-line li.end {
+    font-weight: 700;
+    color: #111111;
+}
+.metro-line li.end::before {
+    background: #2e7d32;
+}
+.metro-line small {
+    display: block;
+    color: #777777;
+    font-weight: 400;
+}
+.metro-line span {
+    background: #f1f3f4;
+    color: #555555;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 6px;
+}
