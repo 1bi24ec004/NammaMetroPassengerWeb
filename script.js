@@ -1082,6 +1082,25 @@ function calculateTrainProgress(selectedIndex, remainingMinutes, direction) {
 
     return (progress / totalRouteMinutes) * 100;
 }
+function getArrivalLocationStatus(remainingMilliseconds, selectedStation) {
+
+    const stationName =
+        stationNames[selectedStation]?.english || selectedStation;
+
+    if (remainingMilliseconds > 0 && remainingMilliseconds <= 30000) {
+        return "Arriving soon at " + stationName;
+    }
+
+    if (remainingMilliseconds <= 0 && remainingMilliseconds > -30000) {
+        return "Arrived at " + stationName;
+    }
+
+    if (remainingMilliseconds <= -30000 && remainingMilliseconds > -46000) {
+        return "Departed " + stationName;
+    }
+
+    return null;
+}
 function updateMadavaraDisplay() {
 
     if (!currentTimetable || currentStations.length === 0 ||
@@ -1150,23 +1169,12 @@ document.getElementById("madavara-destination").textContent =
         madavaraTrains.slice(1, 4)
             .map(train => train.adjustedTime)
             .join(" · ");
-                if (hasRecentlyArrived(
-    currentTimetable.platforms.madavara.arrivals,
-    offsets,
-    new Date(),
-    selectedStation,
-    "madavara"
-))
+             const arrivalStatus = getArrivalLocationStatus(remainingMilliseconds, selectedStation);
 
-     {
-        const selectedStationName =
-            stationNames[selectedStation]?.english || selectedStation;
-
-        document.getElementById("madavara-position").textContent =
-            "Arriving soon at " + selectedStationName;
-
-        return;
-    }
+if (arrivalStatus !== null) {
+    document.getElementById("madavara-position").textContent =
+        arrivalStatus;
+} else {
 // Estimate the current station of the next Madavara-bound train
 
 const remainingMinutesExact =
@@ -1201,6 +1209,7 @@ document.getElementById("madavara-destination").textContent =
 
     document.getElementById("madavara-position").textContent =
         stationDisplay;
+}
 }
 
 // Automatically update Silk Institute passenger display
@@ -1273,22 +1282,12 @@ document.getElementById("silk-destination").textContent =
         silkTrains.slice(1, 4)
             .map(train => train.adjustedTime)
             .join(" · ");
-                if (hasRecentlyArrived(
-    currentTimetable.platforms.silk_institute.arrivals,
-    offsets,
-    new Date(),
-    selectedStation,
-    "silk"
-))
-    {
-        const selectedStationName =
-            stationNames[selectedStation]?.english || selectedStation;
+              const arrivalStatus = getArrivalLocationStatus(remainingMilliseconds, selectedStation);
 
-        document.getElementById("silk-position").textContent =
-            "Arriving soon at " + selectedStationName;
-
-        return;
-    }
+if (arrivalStatus !== null) {
+    document.getElementById("silk-position").textContent =
+        arrivalStatus;
+} else {
 
 // Estimate the current station of the next Silk Institute-bound train
 
@@ -1324,6 +1323,7 @@ document.getElementById("silk-destination").textContent =
 
     document.getElementById("silk-position").textContent =
         stationDisplay;
+}
 }
 // Update journey when destination station changes.
 
