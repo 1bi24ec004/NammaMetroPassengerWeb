@@ -770,3 +770,101 @@ body {
     border-radius: 10px;
     margin-left: 6px;
 }
+.current-station {
+  background: #edf5ef;
+  border-radius: 16px;
+  padding: 20px 24px 24px;
+}
+
+.current-station h2 {
+  margin: 0 0 16px;
+  font-size: 1.125rem;
+  color: #167a3f;
+}
+
+.current-station .positions-grid,
+.current-station .route-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.current-station .position-card {
+  background: #fff;
+  border: 1px solid #dce8df;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 0;
+}
+
+.current-station .card-header,
+.current-station .station-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.current-station .card-header {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.current-station .direction {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #5b6b61;
+}
+
+.current-station .platform-badge {
+  background: #167a3f;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.current-station .live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px #22c55e2e;
+}
+
+.current-station .station-name {
+  font-size: 1.4rem;
+  color: #167a3f;
+}
+
+.current-station .sub-label {
+  display: block;
+  margin: 4px 0 16px 18px;
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+.current-station .card-divider {
+  border: 0;
+  border-top: 1px solid #eef2ef;
+  margin: 0 0 14px;
+}
+
+.current-station .meta-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.current-station .meta-value {
+  font-size: 0.9375rem;
+  color: #1f2937;
+}
+
+@media (max-width: 680px) {
+  .current-station .positions-grid {
+    grid-template-columns: 1fr;
+  }
+}
